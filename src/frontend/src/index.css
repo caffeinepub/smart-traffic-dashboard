@@ -1,0 +1,354 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.875rem;
+    /* Deep navy background: #0b0f1a */
+    --background: 0.12 0.02 260;
+    /* Foreground white */
+    --foreground: 0.97 0.005 260;
+    /* Card: semi-transparent dark glass */
+    --card: 0.15 0.025 260;
+    --card-foreground: 0.97 0.005 260;
+    --popover: 0.17 0.025 260;
+    --popover-foreground: 0.97 0.005 260;
+    /* Primary: cyan #22d3ee */
+    --primary: 0.77 0.15 198;
+    --primary-foreground: 0.1 0.015 260;
+    /* Secondary: muted dark */
+    --secondary: 0.2 0.02 260;
+    --secondary-foreground: 0.85 0.01 260;
+    /* Muted */
+    --muted: 0.18 0.02 260;
+    --muted-foreground: 0.55 0.015 260;
+    /* Accent: cyan */
+    --accent: 0.77 0.15 198;
+    --accent-foreground: 0.1 0.015 260;
+    /* Destructive: neon red #ff3333 */
+    --destructive: 0.6 0.22 25;
+    --destructive-foreground: 0.97 0.005 260;
+    /* Borders */
+    --border: 0.97 0 0 / 8%;
+    --input: 0.97 0 0 / 12%;
+    --ring: 0.77 0.15 198;
+    /* Neon colors */
+    --neon-green: 0.87 0.22 150;
+    --neon-red: 0.6 0.22 25;
+    --neon-yellow: 0.88 0.18 90;
+    --neon-cyan: 0.77 0.15 198;
+    /* Chart colors */
+    --chart-1: 0.87 0.22 150;
+    --chart-2: 0.6 0.22 25;
+    --chart-3: 0.88 0.18 90;
+    --chart-4: 0.77 0.15 198;
+    --chart-5: 0.7 0.1 260;
+    /* Sidebar */
+    --sidebar: 0.13 0.02 260;
+    --sidebar-foreground: 0.97 0.005 260;
+    --sidebar-primary: 0.77 0.15 198;
+    --sidebar-primary-foreground: 0.1 0.015 260;
+    --sidebar-accent: 0.2 0.02 260;
+    --sidebar-accent-foreground: 0.85 0.01 260;
+    --sidebar-border: 0.97 0 0 / 8%;
+    --sidebar-ring: 0.77 0.15 198;
+  }
+
+  .dark {
+    --background: 0.12 0.02 260;
+    --foreground: 0.97 0.005 260;
+    --card: 0.15 0.025 260;
+    --card-foreground: 0.97 0.005 260;
+    --popover: 0.17 0.025 260;
+    --popover-foreground: 0.97 0.005 260;
+    --primary: 0.77 0.15 198;
+    --primary-foreground: 0.1 0.015 260;
+    --secondary: 0.2 0.02 260;
+    --secondary-foreground: 0.85 0.01 260;
+    --muted: 0.18 0.02 260;
+    --muted-foreground: 0.55 0.015 260;
+    --accent: 0.77 0.15 198;
+    --accent-foreground: 0.1 0.015 260;
+    --destructive: 0.6 0.22 25;
+    --destructive-foreground: 0.97 0.005 260;
+    --border: 0.97 0 0 / 8%;
+    --input: 0.97 0 0 / 12%;
+    --ring: 0.77 0.15 198;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-color: #0b0f1a;
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+    font-family: "Share Tech Mono", monospace;
+    color-scheme: dark;
+    min-height: 100vh;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+}
+
+/* ===== NEON ANIMATIONS ===== */
+@keyframes pulse-green {
+  0%,
+  100% {
+    box-shadow: 0 0 15px 5px #00ff88, 0 0 30px 10px rgba(0, 255, 136, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px 12px #00ff88, 0 0 60px 20px rgba(0, 255, 136, 0.6);
+  }
+}
+
+@keyframes pulse-red {
+  0%,
+  100% {
+    box-shadow: 0 0 15px 5px #ff3333, 0 0 30px 10px rgba(255, 51, 51, 0.4);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 5px 2px #ff3333, 0 0 10px 5px rgba(255, 51, 51, 0.2);
+    opacity: 0.5;
+  }
+}
+
+@keyframes pulse-yellow {
+  0%,
+  100% {
+    box-shadow: 0 0 15px 5px #ffcc00, 0 0 30px 10px rgba(255, 204, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px 10px #ffcc00, 0 0 50px 18px rgba(255, 204, 0, 0.5);
+  }
+}
+
+@keyframes live-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes flash-red-all {
+  0%,
+  100% {
+    box-shadow: 0 0 20px 8px #ff3333;
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 5px 2px #ff3333;
+    opacity: 0.4;
+  }
+}
+
+@keyframes emergency-pulse {
+  0%,
+  100% {
+    border-color: #ff3333;
+    box-shadow: 0 0 15px rgba(255, 51, 51, 0.4);
+  }
+  50% {
+    border-color: #ff8800;
+    box-shadow: 0 0 30px rgba(255, 136, 0, 0.6);
+  }
+}
+
+@keyframes button-flash {
+  0%,
+  100% {
+    background: rgba(255, 51, 51, 0.2);
+    box-shadow: 0 0 20px rgba(255, 51, 51, 0.5);
+  }
+  50% {
+    background: rgba(255, 51, 51, 0.5);
+    box-shadow: 0 0 40px rgba(255, 51, 51, 0.8);
+  }
+}
+
+@keyframes glow-scan {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-pulse-green {
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+.animate-pulse-red {
+  animation: pulse-red 0.5s ease-in-out infinite;
+}
+
+.animate-pulse-yellow {
+  animation: pulse-yellow 2s ease-in-out infinite;
+}
+
+.animate-live-dot {
+  animation: live-dot 1.5s ease-in-out infinite;
+}
+
+.animate-flash-red-all {
+  animation: flash-red-all 0.5s ease-in-out infinite;
+}
+
+.animate-emergency {
+  animation: emergency-pulse 0.8s ease-in-out infinite;
+}
+
+.animate-button-flash {
+  animation: button-flash 0.5s ease-in-out infinite;
+}
+
+/* ===== GLASSMORPHISM ===== */
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== NEON BUTTON STYLES ===== */
+.btn-neon-green {
+  border: 1px solid #00ff88;
+  color: #00ff88;
+  background: rgba(0, 255, 136, 0.08);
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.3), inset 0 0 12px
+    rgba(0, 255, 136, 0.05);
+  transition: all 0.2s ease;
+}
+
+.btn-neon-green:hover {
+  background: rgba(0, 255, 136, 0.18);
+  box-shadow: 0 0 24px rgba(0, 255, 136, 0.5), inset 0 0 20px
+    rgba(0, 255, 136, 0.1);
+}
+
+.btn-neon-red {
+  border: 1px solid #ff3333;
+  color: #ff3333;
+  background: rgba(255, 51, 51, 0.08);
+  box-shadow: 0 0 12px rgba(255, 51, 51, 0.3), inset 0 0 12px
+    rgba(255, 51, 51, 0.05);
+  transition: all 0.2s ease;
+}
+
+.btn-neon-red:hover {
+  background: rgba(255, 51, 51, 0.18);
+  box-shadow: 0 0 24px rgba(255, 51, 51, 0.5), inset 0 0 20px
+    rgba(255, 51, 51, 0.1);
+}
+
+.btn-neon-gray {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+  transition: all 0.2s ease;
+}
+
+.btn-neon-gray:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Progress bar neon glow */
+.neon-progress-bar {
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.5);
+}
+
+/* ===== VEHICLE DETECTION SCAN LINE ===== */
+@keyframes scan-line {
+  0% {
+    top: 0%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+.animate-scan {
+  animation: scan-line 2s linear infinite;
+}
+
+/* ===== PHASE RING PROGRESS ===== */
+@keyframes ring-progress {
+  from {
+    stroke-dashoffset: 251;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ===== CONFIDENCE BAR FILL ===== */
+@keyframes confidence-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: var(--target-width);
+  }
+}
+
+/* ===== TAB STYLING OVERRIDES ===== */
+[data-slot="tabs-trigger"] {
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 0.1em;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+[data-slot="tabs-trigger"][data-state="active"] {
+  color: #22d3ee;
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.15);
+}
+
+/* ===== IOT CODE VIEWER ===== */
+.iot-code-block {
+  background: #0d1117;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: auto;
+  max-height: 420px;
+  padding: 16px;
+}
